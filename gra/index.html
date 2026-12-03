@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Lapnij przycisk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="game" id="catGame">
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Punkty</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Czas</span>
+          <strong id="timer">05:00</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Poziom</span>
+          <strong id="level">1</strong>
+        </div>
+      </header>
+
+      <section class="arena" id="arena" aria-label="Plansza gry">
+        <button class="exit-button" id="exitButton" type="button" hidden>← Wyjście</button>
+        <button class="target" id="target" type="button" aria-label="Zlap przycisk">
+          🐱
+        </button>
+
+        <div class="start-card" id="startCard">
+          <div class="trophy" aria-hidden="true">⚡</div>
+          <h1>Lapnij przycisk</h1>
+          <p>Masz 5 minut. Za każde złapanie dostajesz 1 punkt. Z każdą minutą przycisk będzie uciekał szybciej!</p>
+          <button class="start-button" id="startButton" type="button">Start gry</button>
+        </div>
+
+        <div class="start-card end-card" id="endCard" hidden>
+          <div class="trophy" aria-hidden="true">🏆</div>
+          <h1>Koniec gry!</h1>
+          <p>Zdobyte punkty</p>
+          <strong class="final-score" id="finalScore">0</strong>
+          <button class="start-button" id="restartButton" type="button">Zagraj jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="ticGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Ruch</span>
+          <strong id="ticHudPlayer">O</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Gra</span>
+          <strong>2P</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Status</span>
+          <strong id="ticHudStatus">—</strong>
+        </div>
+      </header>
+
+      <section class="arena tic-arena" aria-label="Plansza kułko i krzyrzyk">
+        <button class="exit-button" id="ticExitButton" type="button" hidden>← Wyjście</button>
+
+        <div class="start-card" id="ticStartCard">
+          <div class="trophy" aria-hidden="true">⭕</div>
+          <h1>Kułko i krzyrzyk</h1>
+          <p>Zagrajcie na zmianę. Zasłuż na trzy takie same znaki w jednej linii!</p>
+          <button class="start-button" id="ticStartButton" type="button">Start gry</button>
+        </div>
+
+        <div class="tic-play" id="ticPlay" hidden>
+          <p id="ticStatus">Ruch: O</p>
+          <div class="tic-board" id="ticBoard">
+            <button class="tic-cell" type="button" data-index="0"></button>
+            <button class="tic-cell" type="button" data-index="1"></button>
+            <button class="tic-cell" type="button" data-index="2"></button>
+            <button class="tic-cell" type="button" data-index="3"></button>
+            <button class="tic-cell" type="button" data-index="4"></button>
+            <button class="tic-cell" type="button" data-index="5"></button>
+            <button class="tic-cell" type="button" data-index="6"></button>
+            <button class="tic-cell" type="button" data-index="7"></button>
+            <button class="tic-cell" type="button" data-index="8"></button>
+          </div>
+          <button class="reset-tic" id="resetTic" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="dashGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Dystans</span>
+          <strong id="dashDistance">0</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Gra</span>
+          <strong>GEOMETRY</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Najlepszy</span>
+          <strong id="dashBest">0</strong>
+        </div>
+      </header>
+
+      <section class="arena dash-arena" aria-label="Plansza Geometry Dash">
+        <button class="exit-button" id="dashExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="dashCanvas"></canvas>
+
+        <div class="start-card" id="dashStartCard">
+          <div class="trophy" aria-hidden="true">▲</div>
+          <h1>Geometry Dash</h1>
+          <p>Skacz po przeszkodach i przebijaj się jak najdalej.</p>
+          <button class="start-button" id="dashStartButton" type="button">Start gry</button>
+        </div>
+
+        <div class="start-card end-card" id="dashEndCard" hidden>
+          <div class="trophy" aria-hidden="true">💥</div>
+          <h1>Zderzenie!</h1>
+          <p>Pokonany dystans</p>
+          <strong class="final-score" id="dashResult">0</strong>
+          <button class="start-button" id="dashRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="moleGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Punkty</span>
+          <strong id="moleScore">0</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Czas</span>
+          <strong id="moleTime">00:30</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Najlepszy</span>
+          <strong id="moleBest">0</strong>
+        </div>
+      </header>
+
+      <section class="arena mole-arena" aria-label="Plansza uderz kreta">
+        <button class="exit-button" id="moleExitButton" type="button" hidden>← Wyjście</button>
+
+        <div class="start-card" id="moleStartCard">
+          <div class="trophy" aria-hidden="true">🔨</div>
+          <h1>Uderz kreta</h1>
+          <p>Masz 30 sekund. Za każde uderzenie w kreta dostajesz 1 punkt.</p>
+          <button class="start-button" id="moleStartButton" type="button">Start gry</button>
+        </div>
+
+        <div class="start-card end-card" id="moleEndCard" hidden>
+          <div class="trophy" aria-hidden="true">🏆</div>
+          <h1>Koniec gry!</h1>
+          <p>Zdobyte punkty</p>
+          <strong class="final-score" id="moleResult">0</strong>
+          <button class="start-button" id="moleRestartButton" type="button">Jeszcze raz</button>
+        </div>
+
+        <div class="mole-grid" id="moleGrid" hidden>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+          <button class="mole-hole" type="button" aria-label="Kret"><span>🐹</span></button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="planeGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Poziom</span>
+          <strong id="planeLevel">1/10</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Życie</span>
+          <strong id="planeLives">3</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Punkty</span>
+          <strong id="planeScore">0</strong>
+        </div>
+      </header>
+
+      <section class="arena plane-arena" aria-label="Plansza samoloty">
+        <button class="exit-button" id="planeExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="planeCanvas"></canvas>
+        <div class="plane-controls" id="planeControls" hidden>
+          <button type="button" data-plane-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-plane-key=" " aria-label="Strzel">●</button>
+          <button type="button" data-plane-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="planeStartCard">
+          <div class="trophy" aria-hidden="true">✈️</div>
+          <h1>Samoloty</h1>
+          <p>Pokonaj przeciwników i bossa na końcu każdego z 10 poziomów.</p>
+          <button class="start-button" id="planeStartButton" type="button">Start gry</button>
+        </div>
+
+        <div class="start-card end-card" id="planeEndCard" hidden>
+          <div class="trophy" aria-hidden="true">🏆</div>
+          <h1 id="planeEndTitle">Misja zakończona!</h1>
+          <p>Zdobyte punkty</p>
+          <strong class="final-score" id="planeResult">0</strong>
+          <button class="start-button" id="planeRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="raceGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Dystans</span>
+          <strong id="raceDistance">0 m</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Prędkość</span>
+          <strong id="raceSpeed">0</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Najlepszy</span>
+          <strong id="raceBest">0 m</strong>
+        </div>
+      </header>
+
+      <section class="arena race-arena" aria-label="Plansza wyścigów aut">
+        <button class="exit-button" id="raceExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="raceCanvas"></canvas>
+        <div class="race-controls" id="raceControls" hidden>
+          <button type="button" data-race-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-race-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="raceStartCard">
+          <div class="trophy" aria-hidden="true">🏁</div>
+          <h1>Wyścigi aut</h1>
+          <p>Omijaj samochody i jedź jak najdalej. Steruj strzałkami lub przyciskami.</p>
+          <button class="start-button" id="raceStartButton" type="button">Start wyścigu</button>
+        </div>
+
+        <div class="start-card end-card" id="raceEndCard" hidden>
+          <div class="trophy" aria-hidden="true">💥</div>
+          <h1>Kolizja!</h1>
+          <p>Pokonany dystans</p>
+          <strong class="final-score" id="raceResult">0 m</strong>
+          <button class="start-button" id="raceRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="soldierGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Punkty</span>
+          <strong id="soldierScore">0</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Życie</span>
+          <strong id="soldierLives">3</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Eliminacje</span>
+          <strong id="soldierKills">0</strong>
+        </div>
+      </header>
+
+      <section class="arena soldier-arena" aria-label="Plansza żołnierz">
+        <button class="exit-button" id="soldierExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="soldierCanvas"></canvas>
+        <div class="soldier-controls" id="soldierControls" hidden>
+          <button type="button" data-soldier-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-soldier-key=" " aria-label="Strzel">●</button>
+          <button type="button" data-soldier-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="soldierStartCard">
+          <div class="trophy" aria-hidden="true">🎖️</div>
+          <h1>Żołnierz</h1>
+          <p>Poruszaj się strzałkami i strzelaj w przeciwnych żołnierzy. Masz 3 życia.</p>
+          <button class="start-button" id="soldierStartButton" type="button">Start misji</button>
+        </div>
+
+        <div class="start-card end-card" id="soldierEndCard" hidden>
+          <div class="trophy" aria-hidden="true">🏆</div>
+          <h1>Misja zakończona!</h1>
+          <p>Zebrane punkty</p>
+          <strong class="final-score" id="soldierResult">0</strong>
+          <button class="start-button" id="soldierRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="waterGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Dystans</span>
+          <strong id="waterDistance">0 m</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Tor</span>
+          <strong id="waterStatus">Woda</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Najlepszy</span>
+          <strong id="waterBest">0 m</strong>
+        </div>
+      </header>
+
+      <section class="arena water-arena" aria-label="Łódka na wodzie">
+        <button class="exit-button" id="waterExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="waterCanvas"></canvas>
+        <div class="water-controls" id="waterControls" hidden>
+          <button type="button" data-water-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-water-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="waterStartCard">
+          <div class="trophy" aria-hidden="true">🚤</div>
+          <h1>Nie noś po wodzie</h1>
+          <p>Płyń łódką po wodzie i unikaj bomb oraz skał. Każde wyjście z toru eksploduje łódkę.</p>
+          <button class="start-button" id="waterStartButton" type="button">Start</button>
+        </div>
+
+        <div class="start-card end-card" id="waterEndCard" hidden>
+          <div class="trophy" aria-hidden="true">💥</div>
+          <h1>Wybuch!</h1>
+          <p>Pokonany dystans</p>
+          <strong class="final-score" id="waterResult">0 m</strong>
+          <button class="start-button" id="waterRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="swordGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Punkty</span>
+          <strong id="swordScore">0</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Życie</span>
+          <strong id="swordLives">3</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Pokonani</span>
+          <strong id="swordKills">0</strong>
+        </div>
+      </header>
+
+      <section class="arena sword-arena" aria-label="Plansza walka mieczem">
+        <button class="exit-button" id="swordExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="swordCanvas"></canvas>
+        <div class="sword-controls" id="swordControls" hidden>
+          <button type="button" data-sword-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-sword-key=" " aria-label="Atak mieczem">⚔️</button>
+          <button type="button" data-sword-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="swordStartCard">
+          <div class="trophy" aria-hidden="true">⚔️</div>
+          <h1>Walka mieczem</h1>
+          <p>Poruszaj się strzałkami i uderzaj mieczem w przeciwników.</p>
+          <button class="start-button" id="swordStartButton" type="button">Start walki</button>
+        </div>
+
+        <div class="start-card end-card" id="swordEndCard" hidden>
+          <div class="trophy" aria-hidden="true">🏆</div>
+          <h1>Walka zakończona!</h1>
+          <p>Zebrane punkty</p>
+          <strong class="final-score" id="swordResult">0</strong>
+          <button class="start-button" id="swordRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="monsterGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Przetrwano</span>
+          <strong id="monsterScore">0 s</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Potwór</span>
+          <strong id="monsterStatus">Śpi</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Najlepszy</span>
+          <strong id="monsterBest">0 s</strong>
+        </div>
+      </header>
+
+      <section class="arena monster-arena" aria-label="Plansza Nie chlap">
+        <button class="exit-button" id="monsterExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="monsterCanvas"></canvas>
+        <div class="monster-controls" id="monsterControls" hidden>
+          <button type="button" data-monster-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-monster-key="ArrowUp" aria-label="W górę">▲</button>
+          <button type="button" data-monster-key="ArrowDown" aria-label="W dół">▼</button>
+          <button type="button" data-monster-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="monsterStartCard">
+          <div class="trophy" aria-hidden="true">👾</div>
+          <h1>Nie chlap!</h1>
+          <p>Ucieknij potworowi jak najdłużej. Korzystaj ze strzałek lub przycisków.</p>
+          <button class="start-button" id="monsterStartButton" type="button">Start ucieczki</button>
+        </div>
+
+        <div class="start-card end-card" id="monsterEndCard" hidden>
+          <div class="trophy" aria-hidden="true">👹</div>
+          <h1>Potwór cię złapał!</h1>
+          <p>Przetrwano</p>
+          <strong class="final-score" id="monsterResult">0 s</strong>
+          <button class="start-button" id="monsterRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="mazeGame" hidden>
+      <header class="hud">
+        <div class="stat">
+          <span class="label">Czas</span>
+          <strong id="mazeTime">00:00</strong>
+        </div>
+        <div class="stat timer-stat">
+          <span class="label">Widok</span>
+          <strong id="mazeLevel">Poziom 1/10</strong>
+        </div>
+        <div class="stat">
+          <span class="label">Najlepszy</span>
+          <strong id="mazeBest">—</strong>
+        </div>
+      </header>
+
+      <section class="arena maze-arena" aria-label="Labirynt z widoku z góry">
+        <button class="exit-button" id="mazeExitButton" type="button" hidden>← Wyjście</button>
+        <canvas id="mazeCanvas"></canvas>
+        <div class="maze-controls" id="mazeControls" hidden>
+          <button type="button" data-maze-key="ArrowLeft" aria-label="W lewo">◀</button>
+          <button type="button" data-maze-key="ArrowUp" aria-label="W górę">▲</button>
+          <button type="button" data-maze-key="ArrowDown" aria-label="W dół">▼</button>
+          <button type="button" data-maze-key="ArrowRight" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="start-card" id="mazeStartCard">
+          <div class="trophy" aria-hidden="true">🧭</div>
+          <h1>Ucieknij z labiryntu</h1>
+          <p>Znajdź zielone wyjście. Poruszaj się strzałkami w czterech kierunkach.</p>
+          <button class="start-button" id="mazeStartButton" type="button">Start labiryntu</button>
+        </div>
+
+        <div class="start-card end-card" id="mazeEndCard" hidden>
+          <div class="trophy" aria-hidden="true">🚪</div>
+          <h1>Uciekłeś!</h1>
+          <p>Twój czas</p>
+          <strong class="final-score" id="mazeResult">00:00</strong>
+          <button class="start-button" id="mazeRestartButton" type="button">Jeszcze raz</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="game" id="youtubeGame" hidden>
+      <section class="arena youtube-arena" aria-label="Plansza YouTube">
+        <button class="exit-button" id="youtubeExitButton" type="button">← Wyjście</button>
+        <div class="youtube-game-panel">
+          <header class="yt-topbar">
+            <div class="yt-brand"><span class="yt-logo">▶</span><strong>YouTube</strong></div>
+            <div class="youtube-controls">
+              <input id="youtubeUrl" type="url" placeholder="Szukaj" aria-label="Szukaj w YouTube">
+              <button id="youtubePlay" type="button" aria-label="Szukaj">⌕</button>
+            </div>
+            <button class="yt-avatar" type="button" aria-label="Profil">M</button>
+          </header>
+          <nav class="yt-chips" aria-label="Kategorie">
+            <button type="button" class="active">Wszystko</button>
+            <button type="button">Muzyka</button>
+            <button type="button">Gry</button>
+            <button type="button">Na żywo</button>
+            <button type="button">Nowości</button>
+          </nav>
+          <div class="youtube-frame-wrap" id="youtubeFrameWrap" hidden>
+            <iframe id="youtubeFrame" title="Odtwarzacz YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="yt-video-grid" id="ytVideoGrid">
+            <button class="yt-video-card" type="button" data-video-id="dQw4w9WgXcQ">
+              <span class="yt-thumb yt-thumb-red">▶</span>
+              <span class="yt-meta"><strong class="yt-avatar-small">Y</strong><span><b>Popularny film</b><small>YouTube • miliony wyświetleń</small></span></span>
+            </button>
+            <button class="yt-video-card" type="button" data-video-id="jNQXAC9IVRw">
+              <span class="yt-thumb yt-thumb-blue">♪</span>
+              <span class="yt-meta"><strong class="yt-avatar-small">M</strong><span><b>Ulubiony utwór</b><small>Muzyka • 10 mln wyświetleń</small></span></span>
+            </button>
+            <button class="yt-video-card" type="button" data-video-id="aqz-KE-bpKQ">
+              <span class="yt-thumb yt-thumb-green">🎮</span>
+              <span class="yt-meta"><strong class="yt-avatar-small">G</strong><span><b>Gry na dziś</b><small>Gaming • 500 tys. wyświetleń</small></span></span>
+            </button>
+            <button class="yt-video-card" type="button" data-video-id="M7lc1UVf-VE">
+              <span class="yt-thumb yt-thumb-purple">TV</span>
+              <span class="yt-meta"><strong class="yt-avatar-small">P</strong><span><b>Interesujący film</b><small>YouTube • 2 mln wyświetleń</small></span></span>
+            </button>
+          </div>
+          <a class="youtube-watch-link" id="youtubeWatchLink" target="_blank" rel="noopener noreferrer" hidden>Otwórz film na YouTube</a>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side-game" aria-label="Wybór gry">
+      <h2>Gry</h2>
+      <button class="game-menu-button active" id="catGameButton" type="button">🐱 Lapnij przycisk</button>
+      <button class="game-menu-button" id="ticGameButton" type="button">⭕ Kułko i krzyrzyk</button>
+      <button class="game-menu-button" id="dashGameButton" type="button">▲ Geometry Dash</button>
+      <button class="game-menu-button" id="moleGameButton" type="button">🔨 Uderz kreta</button>
+      <button class="game-menu-button" id="planeGameButton" type="button">✈️ Samoloty</button>
+      <button class="game-menu-button" id="raceGameButton" type="button">🏁 Wyścigi aut</button>
+      <button class="game-menu-button" id="soldierGameButton" type="button">🎖️ Żołnierz</button>
+      <button class="game-menu-button" id="waterGameButton" type="button">🚤 Nie noś po wodzie</button>
+      <button class="game-menu-button" id="swordGameButton" type="button">⚔️ Walka mieczem</button>
+      <button class="game-menu-button" id="monsterGameButton" type="button">👾 Nie chlap</button>
+      <button class="game-menu-button" id="mazeGameButton" type="button">🧭 Labirynt 1-osobowy</button>
+      <button class="game-menu-button" id="youtubeGameButton" type="button">▶️ YouTube</button>
+    </aside>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
