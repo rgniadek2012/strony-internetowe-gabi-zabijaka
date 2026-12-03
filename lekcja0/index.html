@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tęcza po prawej stronie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="games-tab" type="button" aria-expanded="false" aria-controls="games-panel">Gry</button>
+
+    <aside class="games-panel" id="games-panel" aria-label="Czterdzieści gier" aria-hidden="true">
+        <div class="games-heading">
+            <strong>Wybierz grę</strong>
+            <button class="games-close" type="button" aria-label="Zamknij gry">×</button>
+        </div>
+        <div class="games-list">
+            <button type="button" data-game="kolory">
+                <span class="game-icon colors-icon"></span>
+                <span><strong>Mieszanka barw</strong><small>Zgadnij właściwy kolor</small></span>
+            </button>
+            <button type="button" data-game="pulpit">
+                <span class="game-icon target-icon"></span>
+                <span><strong>Tęczowe cele</strong><small>Klikaj ruchome punkty</small></span>
+            </button>
+            <button type="button" data-game="pamiec">
+                <span class="game-icon memory-icon"></span>
+                <span><strong>Pamięć barw</strong><small>Odkryj pary kolorów</small></span>
+            </button>
+            <button type="button" data-game="sekwencja">
+                <span class="game-icon sequence-icon"></span>
+                <span><strong>Tęczowa sekwencja</strong><small>Powtórz kolejność</small></span>
+            </button>
+            <button type="button" data-game="refleks">
+                <span class="game-icon reflex-icon"></span>
+                <span><strong>Szybki refleks</strong><small>Kliknij, gdy ekran się rozjaśni</small></span>
+            </button>
+            <button type="button" data-game="mieszanie">
+                <span class="game-icon mixing-icon"></span>
+                <span><strong>Zgadnij mieszankę</strong><small>Połącz dwa kolory</small></span>
+            </button>
+            <button type="button" data-game="deszcz">
+                <span class="game-icon rain-icon"></span>
+                <span><strong>Kolorowy deszcz</strong><small>Łap spadające punkty</small></span>
+            </button>
+            <button type="button" data-game="kolejnosc">
+                <span class="game-icon order-icon"></span>
+                <span><strong>Po kolei tęcza</strong><small>Ułóż kolory od czerwieni</small></span>
+            </button>
+            <button type="button" data-game="kropki">
+                <span class="game-icon dots-icon"></span>
+                <span><strong>Kropka i kropka</strong><small>Połącz pasujące symbole</small></span>
+            </button>
+            <button type="button" data-game="kolko">
+                <span class="game-icon tic-icon"></span>
+                <span><strong>Tęczowe kółko</strong><small>Ułóż trzy w jednej linii</small></span>
+            </button>
+            <button type="button" data-game="sudoku">
+                <span class="game-icon sudoku-icon"></span>
+                <span><strong>Barwny sudoku</strong><small>Wypełnij planszę kolorami</small></span>
+            </button>
+            <button type="button" data-game="labirynt">
+                <span class="game-icon maze-icon"></span>
+                <span><strong>Tęczowy labirynt</strong><small>Znajdź drogę do celu</small></span>
+            </button>
+            <button type="button" data-game="liczenie">
+                <span class="game-icon count-icon"></span>
+                <span><strong>Policz kropki</strong><small>Wybierz właściwą liczbę</small></span>
+            </button>
+            <button type="button" data-game="sortowanie">
+                <span class="game-icon sort-icon"></span>
+                <span><strong>Sortuj tęczę</strong><small>Przesuń kolory we właściwym kierunku</small></span>
+            </button>
+            <button type="button" data-game="skok">
+                <span class="game-icon jump-icon"></span>
+                <span><strong>Kolorowy skok</strong><small>Unikaj przeszkód</small></span>
+            </button>
+            <button type="button" data-game="zakladka">
+                <span class="game-icon finder-icon"></span>
+                <span><strong>Znajdź kolor</strong><small>Odszukaj ukryty odcień</small></span>
+            </button>
+            <button type="button" data-game="wir">
+                <span class="game-icon whirl-icon"></span>
+                <span><strong>Tęczowy wir</strong><small>Zatrzymaj wir na właściwym kolorze</small></span>
+            </button>
+            <button type="button" data-game="meteor">
+                <span class="game-icon meteor-icon"></span>
+                <span><strong>Barwny meteor</strong><small>Zbieraj dobra, unikaj złych</small></span>
+            </button>
+            <button type="button" data-game="zasieg">
+                <span class="game-icon reach-icon"></span>
+                <span><strong>Długi zasięg</strong><small>Wskaż jak najdalej</small></span>
+            </button>
+            <button type="button" data-game="honor">
+                <span class="game-icon honor-icon"></span>
+                <span><strong>Kolorowy finał</strong><small>Zdobywaj punkty szybko i płynnie</small></span>
+            </button>
+            <button type="button" data-game="plus1"><span class="game-icon extra-icon"></span><span><strong>Ruchoma piątka</strong><small>Złap 5 ruchomych elementów</small></span></button>
+            <button type="button" data-game="plus2"><span class="game-icon extra-icon"></span><span><strong>Kolory wokół</strong><small>Odszukaj wszystkie strony</small></span></button>
+            <button type="button" data-game="plus3"><span class="game-icon extra-icon"></span><span><strong>Barwny zegar</strong><small>Zatrzymaj właściwy moment</small></span></button>
+            <button type="button" data-game="plus4"><span class="game-icon extra-icon"></span><span><strong>Małe tęcze</strong><small>Zbuduj tęczę z kropek</small></span></button>
+            <button type="button" data-game="plus5"><span class="game-icon extra-icon"></span><span><strong>Schody barw</strong><small>Wspinaj się po kolorach</small></span></button>
+            <button type="button" data-game="plus6"><span class="game-icon extra-icon"></span><span><strong>Ciepła zimna</strong><small>Sortuj temperatury barw</small></span></button>
+            <button type="button" data-game="plus7"><span class="game-icon extra-icon"></span><span><strong>Ukryta para</strong><small>Odkrywaj tęczowe połówki</small></span></button>
+            <button type="button" data-game="plus8"><span class="game-icon extra-icon"></span><span><strong>Kolorowy świat</strong><small>Dotknij widocznego celu</small></span></button>
+            <button type="button" data-game="plus9"><span class="game-icon extra-icon"></span><span><strong>Świetlne pory</strong><small>Rozpoznaj rytm świetlny</small></span></button>
+            <button type="button" data-game="plus10"><span class="game-icon extra-icon"></span><span><strong>Jeden z dziesięciu</strong><small>Wybierz właściwą barwę</small></span></button>
+            <button type="button" data-game="plus11"><span class="game-icon extra-icon"></span><span><strong>Obrotnica</strong><small>Zgadnij miejsce kropki</small></span></button>
+            <button type="button" data-game="plus12"><span class="game-icon extra-icon"></span><span><strong>Przestrzeń tęczy</strong><small>Przejdź przez bramki</small></span></button>
+            <button type="button" data-game="plus13"><span class="game-icon extra-icon"></span><span><strong>Kolorowy rytm</strong><small>Klikaj z rytmem płynności</small></span></button>
+            <button type="button" data-game="plus14"><span class="game-icon extra-icon"></span><span><strong>Ciepłe kółka</strong><small>Wybierz najcieplejszy</small></span></button>
+            <button type="button" data-game="plus15"><span class="game-icon extra-icon"></span><span><strong>Zimny kwadrat</strong><small>Wybierz najzimniejszy</small></span></button>
+            <button type="button" data-game="plus16"><span class="game-icon extra-icon"></span><span><strong>Tęczowy skaner</strong><small>Odkryj ukryte piksele</small></span></button>
+            <button type="button" data-game="plus17"><span class="game-icon extra-icon"></span><span><strong>Kolorowa mapa</strong><small>Przesuń się po polach</small></span></button>
+            <button type="button" data-game="plus18"><span class="game-icon extra-icon"></span><span><strong>Ładunek barw</strong><small>Zbierz wszystkie punkty</small></span></button>
+            <button type="button" data-game="plus19"><span class="game-icon extra-icon"></span><span><strong>Ostatnia kropla</strong><small>Zatrzymaj spadającą kroplę</small></span></button>
+            <button type="button" data-game="plus20"><span class="game-icon extra-icon"></span><span><strong>Wielka tęcza</strong><small>Zdobyj 100 punktów końcowych</small></span></button>
+        </div>
+    </aside>
+
+    <section class="game-screen" aria-label="Ekran gry" aria-hidden="true">
+        <div class="game-topbar">
+            <strong class="game-title">Gra</strong>
+            <span class="game-score">0 pkt</span>
+            <button class="game-back" type="button">Wyjście z gry</button>
+        </div>
+        <div class="game-area"></div>
+    </section>
+
+    <button class="exit-button" type="button" aria-label="Wyjdź do wyboru historii">Wyjście</button>
+
+    <section class="story-menu" aria-label="Wybierz historię">
+        <div class="menu-card">
+            <p class="menu-title">Wybierz historię</p>
+            <button class="story-option" type="button" data-story="dolina">
+                <span class="option-dot dolina-dot"></span>
+                <span>Siedem kolorów doliny</span>
+            </button>
+            <button class="story-option" type="button" data-story="las">
+                <span class="option-dot las-dot"></span>
+                <span>Las świetlnych kształtów</span>
+            </button>
+            <button class="story-option" type="button" data-story="ksiaze">
+                <span class="option-dot ksiaze-dot"></span>
+                <span>Księżycowa podróż barw</span>
+            </button>
+            <button class="story-option" type="button" data-story="emocje">
+                <span class="option-dot emocje-dot"></span>
+                <span>Historia emocji</span>
+            </button>
+        </div>
+    </section>
+
+    <button class="sound-control" type="button" aria-label="Włącz opowieść głosową"></button>
+    <main class="artwork" aria-label="Dwuminutowa opowieść o tęczy">
+        <div class="art-canvas"></div>
+    </main>
+
+    <aside class="rainbow" aria-label="Pionowa tęcza" role="presentation">
+        <span class="red"></span>
+        <span class="orange"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+        <span class="blue"></span>
+        <span class="indigo"></span>
+        <span class="violet"></span>
+    </aside>
+    <script src="script.js"></script>
+</body>
+</html>
