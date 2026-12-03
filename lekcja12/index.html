@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Złap Przycisk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="hud">
+            <div class="stat">
+                <span>Czas</span>
+                <strong id="timer">2:00</strong>
+            </div>
+            <div class="title-block">
+                <p>TRYB EKSTREMALNY</p>
+                <h1>Złap przycisk</h1>
+            </div>
+            <div class="stat controls score-controls">
+                <span>PUNKTY</span>
+                <strong id="score" class="score-value">0</strong>
+                <div class="best-score">REKORD: <strong id="bestScore">0</strong></div>
+                <button id="resetButton" class="reset-button" type="button">RESETUJ</button>
+            </div>
+        </header>
+
+        <section id="gameArea" class="game-area" aria-label="Plansza gry">
+            <div id="startScreen" class="overlay">
+                <div class="overlay-card">
+                    <span class="badge">120 SEKUND</span>
+                    <h2>Masz 2 minuty!</h2>
+                    <p>Przycisk będzie uciekał coraz szybciej. Kliknij go jak najwięcej razy.</p>
+                    <button id="startButton" class="start-button">START</button>
+                </div>
+            </div>
+
+            <button id="target" class="target" aria-label="Złap mnie">ZŁAP MNIE</button>
+        </section>
+
+        <button id="gamesTab" class="games-tab" type="button" aria-expanded="false" aria-controls="gamesPanel">
+            <span>🎮</span> Inne gry
+        </button>
+
+        <aside id="gamesPanel" class="games-panel" aria-hidden="true">
+            <div class="games-panel-header">
+                <div>
+                    <span class="games-eyebrow">ARCADE</span>
+                    <h2>Inne gry</h2>
+                </div>
+                <button id="closeGames" class="close-games" type="button" aria-label="Zamknij">×</button>
+            </div>
+
+            <nav class="games-list" aria-label="Lista gier">
+                <button class="game-card active-game" type="button" data-mode="catch" data-game="Złap przycisk">
+                    <span class="game-icon">🎯</span>
+                    <span><strong>Złap przycisk</strong><small>Gra aktualna</small></span>
+                </button>
+                <button class="game-card" type="button" data-mode="reaction" data-game="Refleks">
+                    <span class="game-icon">⚡</span>
+                    <span><strong>Test refleksu</strong><small>Zagraj</small></span>
+                </button>
+                <button class="game-card" type="button" data-mode="memory" data-game="Memory">
+                    <span class="game-icon">🧠</span>
+                    <span><strong>Memory</strong><small>Zagraj</small></span>
+                </button>
+                <button class="game-card" type="button" data-mode="ttt" data-game="Kółko i krzyżyk">
+                    <span class="game-icon">❌</span>
+                    <span><strong>Kółko i krzyżyk</strong><small>Zagraj</small></span>
+                </button>
+                <button class="game-card" type="button" data-mode="snake" data-game="Wąż">
+                    <span class="game-icon">🐍</span>
+                    <span><strong>Wąż</strong><small>Zagraj</small></span>
+                </button>
+            </nav>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
